@@ -362,35 +362,31 @@ footer p{margin:0}
 
   const form = document.getElementById('signup');
   const field = n => form.elements.namedItem(n);
-  // Sign-ups are sent by Web3Forms to the association's email (eivmail56@gmail.com).
-  const FORM_KEY = 'WEB3FORMS_ACCESS_KEY';
+  // Sign-ups are emailed by FormSubmit (formsubmit.co) to the association's email.
+  const FORM_TO = 'eivmail56@gmail.com';
   const btn = form.querySelector('button.em');
-  const formLive = !FORM_KEY.startsWith('WEB3FORMS');
-  if (!formLive) document.getElementById('signup-note').textContent = 'Online sign-up opens soon. Until then, email eivmail56@gmail.com to join.';
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const bad = [field('name'), field('email')].find(i => !i.checkValidity());
     if (bad) { bad.focus(); say(bad.name === 'email' ? 'That email doesn\'t look right yet.' : 'Add your name so we know who you are.'); return; }
     if (field('botcheck').checked) { form.classList.add('done'); return; }
-    if (!formLive) { say('Online sign-up opens soon. Please email eivmail56@gmail.com.'); return; }
     const wants = [...form.querySelectorAll('input[name="want"]:checked')].map(i => i.parentElement.textContent.trim());
     const data = {
-      access_key: FORM_KEY,
-      subject: 'New Deer Lake sign-up: ' + field('name').value.trim(),
-      from_name: 'Deer Lake Association website',
-      replyto: field('email').value.trim(),
+      _subject: 'New Deer Lake sign-up: ' + field('name').value.trim(),
+      _template: 'table',
+      _captcha: 'false',
+      _replyto: field('email').value.trim(),
       Name: field('name').value.trim(),
       Email: field('email').value.trim(),
       Phone: field('phone').value.trim() || '(none)',
       'I am a': field('who').value,
-      "I'd like to": wants.join(', ') || '(none picked)',
-      botcheck: false
+      "I'd like to": wants.join(', ') || '(none picked)'
     };
     btn.disabled = true; btn.textContent = 'Adding your name…';
     try {
-      const r = await fetch('https://api.web3forms.com/submit', {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body: JSON.stringify(data)});
+      const r = await fetch('https://formsubmit.co/ajax/' + FORM_TO, {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body: JSON.stringify(data)});
       const j = await r.json();
-      if (!r.ok || !j.success) throw new Error(j.message || 'failed');
+      if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'failed');
       form.classList.add('done');
     } catch (err) {
       say('Sorry, that didn\'t go through. Please try again, or email eivmail56@gmail.com.');
