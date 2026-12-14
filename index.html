@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deer Lake Association · Nevis, Minnesota</title>
+<meta name="claude:search" content="Website for a new lake association in a small Minnesota town. The headline sits on a sunset horizon and is mirrored in gently rippling water below, with a sun-on-water logo, an elegant serif, cool mist and deep dusk colours. Visitors read the lake's story, browse neighbors' photos and add their name to a mailing list. A photo-led nonprofit landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--mist:#edf0f3;--mist2:#e1e6eb;--ink:#1b1922;--soft:#4f5563;--dusk:#241826;--dusk2:#33223a;--ember:#ff7a3d;--rose:#f4c3b2;--line:#cdd4dc}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--mist);color:var(--ink);font:19px/1.6 Newsreader,Georgia,serif;font-optical-sizing:auto;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:400;line-height:.98;letter-spacing:-.025em;margin:0}
+h2{font-size:clamp(40px,6vw,84px)}
+h3{font-size:clamp(28px,3vw,40px);letter-spacing:-.015em}
+p{margin:0 0 1em;max-width:58ch}
+a{color:inherit}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(20px,4.5vw,64px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:999px;font:500 19px Newsreader,serif;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.em{background:var(--ember);color:#1b1006}
+.btn.ln{border-color:currentColor;background:none;color:inherit}
+:focus-visible{outline:2.5px solid var(--ember);outline-offset:3px}
+.small{font-size:16px;color:var(--soft)}
+
+/* ---------- hero: sky over water ---------- */
+.hero{position:relative;height:max(100svh,660px);background:var(--dusk);color:#fff8f2;overflow:hidden}
+.sky,.water{position:absolute;left:0;right:0;overflow:hidden}
+.sky{top:0;height:58%}
+.water{bottom:0;height:42%}
+.sky img{object-position:62% 100%}
+.water .refl{position:absolute;inset:-24px -24px 0;filter:url(#ripple)}
+.water .refl img{transform:scaleY(-1);object-position:62% 100%;filter:brightness(.62) saturate(1.15)}
+.water::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(36,24,38,0) 0%,rgba(36,24,38,.55) 45%,var(--dusk) 100%)}
+.hero h1{font-size:clamp(50px,8.6vw,138px);font-weight:400;line-height:.9;letter-spacing:-.035em;max-width:11ch;margin-bottom:-.13em;color:#fff8f2;text-shadow:0 2px 30px rgba(60,10,20,.25)}
+.hl{position:absolute;left:0;right:0;bottom:0}
+.hl .wrap{padding-bottom:.02em}
+.ghost{position:absolute;left:24px;right:24px;top:24px;transform:scaleY(-1);opacity:.42;-webkit-mask-image:linear-gradient(0deg,#000 0%,transparent 75%);mask-image:linear-gradient(0deg,#000 0%,transparent 75%)}
+.ghost h1{color:#ffd9c4;text-shadow:none}
+@media(max-width:700px){.ghost{-webkit-mask-image:linear-gradient(0deg,#000 0%,transparent 45%);mask-image:linear-gradient(0deg,#000 0%,transparent 45%)}}
+.horizon{position:absolute;left:0;right:0;top:58%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,220,190,.7),transparent)}
+.below{position:absolute;left:0;right:0;bottom:0;z-index:2;padding-bottom:clamp(26px,5vh,56px)}
+.below .wrap{display:flex;flex-wrap:wrap;gap:18px 48px;align-items:flex-end;justify-content:space-between}
+.below p{font-size:clamp(19px,1.7vw,23px);max-width:34ch;margin:0;color:#ffe9dd}
+.quick{display:flex;flex-wrap:wrap;gap:10px;flex:0 1 480px}
+.quick input{flex:1 1 220px;min-height:54px;border-radius:999px;border:1.5px solid rgba(255,235,220,.45);background:rgba(20,12,22,.35);backdrop-filter:blur(6px);color:#fff;padding:0 22px;font:19px Newsreader,serif}
+.quick input::placeholder{color:#e8cfc4}
+
+nav.top{position:absolute;top:0;left:0;right:0;z-index:5}
+nav.top .wrap{display:flex;align-items:center;gap:26px;min-height:84px}
+.mark{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto;font-size:19px;line-height:1.1}
+.mark svg{flex:none}
+nav.top a.l{text-decoration:none;opacity:.88;font-size:18px}
+nav.top a.l:hover{opacity:1}
+nav.top .btn{min-height:46px;padding:0 20px;font-size:17px;background:rgba(255,248,242,.16);border-color:rgba(255,248,242,.5);color:#fff8f2;backdrop-filter:blur(6px)}
+@media(max-width:860px){nav.top a.l{display:none}.mark span{display:none}}
+
+.hero .sky img,.hero h1,.ghost,.below{animation:rise 1.6s cubic-bezier(.2,.7,.2,1) both}
+.hero .sky img{animation-name:sky;animation-duration:2.4s}
+.ghost{animation-name:fadeg;animation-delay:.5s}
+.below{animation-delay:.8s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@keyframes fadeg{from{opacity:0}}
+@keyframes sky{from{opacity:0;transform:scale(1.06)}}
+
+/* ---------- sections ---------- */
+section{padding:clamp(80px,11vw,160px) 0}
+.split{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.street h2{grid-column:1/8}
+.street .copy{grid-column:8/13;padding-top:.6em}
+.facts{grid-column:1/13;margin-top:clamp(48px,7vw,96px);font-size:clamp(26px,3.1vw,44px);line-height:1.22;letter-spacing:-.015em;max-width:30ch}
+.facts b{font-weight:600}
+.facts small{display:block;font-size:15px;color:var(--soft);letter-spacing:0;margin-top:18px}
+@media(max-width:860px){.street h2,.street .copy,.facts{grid-column:1/-1}}
+
+.gal{padding:0 0 clamp(80px,10vw,140px)}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 clamp(20px,4.5vw,64px) 8px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.shot{flex:none;scroll-snap-align:start;margin:0}
+.shot .ph{height:clamp(300px,44vw,560px);overflow:hidden;border-radius:3px}
+.shot.w .ph{width:clamp(300px,62vw,880px)}
+.shot.n .ph{width:clamp(240px,32vw,440px)}
+.shot figcaption{font-size:16px;color:var(--soft);margin-top:12px;font-style:italic}
+.shot.send{display:flex;align-items:flex-end}
+.shot.send div{width:clamp(240px,28vw,380px);height:clamp(300px,44vw,560px);background:var(--mist2);border-radius:3px;padding:32px;display:flex;flex-direction:column;justify-content:flex-end}
+.shot.send h3{font-size:32px;margin-bottom:12px}
+.galnav{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+.galnav button{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--ink);background:none;cursor:pointer;font:22px Newsreader,serif;color:var(--ink)}
+
+.assoc{background:var(--dusk);color:#f6ece6}
+.assoc .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:clamp(56px,8vw,110px)}
+.assoc .head p{color:#d9c8c4;margin:0}
+.assoc .kick{font-style:italic;color:var(--rose);font-size:21px;margin-bottom:18px;display:block}
+.vows{display:grid}
+.vow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;padding:34px 0;border-top:1px solid rgba(244,195,178,.22);align-items:baseline}
+.vow h3{font-size:clamp(40px,5.4vw,76px);font-style:italic;color:var(--rose)}
+.vow p{color:#e6d8d3;margin:0;font-size:21px}
+@media(max-width:860px){.assoc .head,.vow{grid-template-columns:1fr;gap:14px}}
+
+.voice{position:relative;color:#fff6ef;padding:0;min-height:min(110vh,980px);display:grid;align-items:center;overflow:hidden}
+.voice>img{position:absolute;inset:0;z-index:-2}
+.voice::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(18,22,40,.94) 0%,rgba(18,22,40,.86) 48%,rgba(18,22,40,.1) 88%)}
+.voice{isolation:isolate}
+.voice .box{max-width:620px;padding:clamp(80px,10vw,140px) 0}
+.voice p{color:#e3e2ea}
+.steps{list-style:none;margin:40px 0 0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:20px 0;border-top:1px solid rgba(255,255,255,.18)}
+.steps li::before{content:counter(s);font-size:44px;line-height:1;font-style:italic;color:var(--rose)}
+.steps b{display:block;font-weight:500;font-size:24px}
+.steps span{color:#cfd0db}
+@media(max-width:860px){.voice::before{background:rgba(18,22,40,.82)}}
+
+.chain{position:relative;color:#2a1420;text-align:center;padding:clamp(110px,14vw,200px) 0;isolation:isolate;overflow:hidden}
+.chain>img{position:absolute;inset:0;z-index:-2;object-position:50% 70%}
+.chain::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(255,236,228,.72),rgba(255,226,214,.55) 55%,rgba(255,236,228,.85))}
+.chain .kick{font-style:italic;font-size:22px;margin-bottom:20px;display:block}
+.chain h2{font-size:clamp(46px,7.6vw,118px);max-width:12ch;margin:0 auto 34px}
+.chain p{margin:0 auto;font-size:clamp(20px,1.8vw,24px);max-width:46ch}
+
+.join .split{align-items:start}
+.join .l{grid-column:1/6}
+.join .r{grid-column:7/13}
+@media(max-width:900px){.join .l,.join .r{grid-column:1/-1}}
+.join h2{margin-bottom:24px}
+.det{margin:30px 0 40px;display:grid;gap:0}
+.det div{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.det i{color:var(--soft)}
+.help{display:grid;gap:10px}
+.help>*{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;padding:18px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left;font:inherit;color:inherit;cursor:pointer;text-decoration:none}
+.help>*:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.help b{font-weight:500;font-size:22px;display:block}
+.help span{color:var(--soft);font-size:17px}
+.help em{font-style:normal;font-size:26px;color:var(--ember)}
+
+#signup{background:#fff;border-radius:6px;padding:clamp(26px,3.6vw,52px);box-shadow:0 40px 80px -40px rgba(36,24,38,.35)}
+#signup h3{margin-bottom:8px}
+#signup .sub{color:var(--soft);margin-bottom:28px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.row.r2{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+@media(max-width:560px){.row,.row.r2{grid-template-columns:1fr}}
+label.f{display:block;font-size:17px;margin-bottom:18px}
+label.f input,label.f select{display:block;width:100%;margin-top:6px;min-height:52px;border:0;border-bottom:1.5px solid var(--line);border-radius:0;padding:0 2px;font:20px Newsreader,serif;background:none;color:var(--ink)}
+label.f input:focus,label.f select:focus{border-color:var(--ember);outline:none}
+fieldset{border:0;padding:0;margin:6px 0 26px}
+legend{font-size:17px;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;font-size:17px;transition:background .2s,border-color .2s}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label:has(input:checked){background:var(--dusk);border-color:var(--dusk);color:#fff}
+.chips label:has(input:focus-visible){outline:2.5px solid var(--ember);outline-offset:2px}
+#signup .btn{width:100%}
+#signup .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+#signup .btn[disabled]{opacity:.6;cursor:wait}
+.det a,footer .meta a{color:inherit}
+.note{font-size:15px;color:var(--soft);margin:14px 0 0}
+.thanks{display:none;text-align:center;padding:30px 0}
+.thanks p{margin:0 auto 24px}
+#signup.done .fields{display:none}#signup.done .thanks{display:block;animation:rise .8s both}
+
+footer{background:var(--dusk);color:#cbb9b6;padding:clamp(70px,9vw,120px) 0 40px;overflow:hidden}
+.bigmark{font-size:clamp(76px,17vw,260px);line-height:.82;letter-spacing:-.05em;color:#f6ece6}
+.bigmark.r{transform:scaleY(-1);opacity:.16;-webkit-mask-image:linear-gradient(0deg,#000,transparent 70%);mask-image:linear-gradient(0deg,#000,transparent 70%);margin-bottom:30px}
+footer .meta{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;font-size:16px;border-top:1px solid rgba(244,195,178,.2);padding-top:24px}
+footer p{margin:0}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--dusk);color:#fff;padding:14px 22px;border-radius:999px;opacity:0;transition:.3s;pointer-events:none;font-size:17px;z-index:20}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="ripple" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence id="turb" type="fractalNoise" baseFrequency="0.003 0.055" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <symbol id="logo" viewBox="0 0 40 40">
+    <path d="M7 19a13 13 0 0 1 26 0z" fill="currentColor"/>
+    <rect x="4" y="21.5" width="32" height="2" rx="1" fill="currentColor"/>
+    <rect x="9" y="26" width="22" height="2" rx="1" fill="currentColor" opacity=".7"/>
+    <rect x="13" y="30.5" width="14" height="2" rx="1" fill="currentColor" opacity=".45"/>
+    <rect x="17" y="35" width="6" height="2" rx="1" fill="currentColor" opacity=".25"/>
+  </symbol>
+</svg>
+
+<header class="hero" id="top">
+  <nav class="top" aria-label="Main">
+    <div class="wrap">
+      <a class="mark" href="#top" aria-label="Deer Lake Association, home"><svg width="40" height="40"><use href="#logo"/></svg><span>Deer Lake<br><i>Association</i></span></a>
+      <a class="l" href="#lake">The lake</a>
+      <a class="l" href="#association">The association</a>
+      <a class="l" href="#voice">Lake levels</a>
+      <a class="btn" href="#join">Add your name</a>
+    </div>
+  </nav>
+
+  <div class="sky">
+    <img src="img/sky-wide.jpg" alt="">
+    <div class="hl"><div class="wrap"><h1>Where Main Street meets the water.</h1></div></div>
+  </div>
+  <div class="horizon" aria-hidden="true"></div>
+  <div class="water" aria-hidden="true">
+    <div class="refl">
+      <img src="img/sky-wide.jpg" alt="">
+      <div class="ghost"><div class="wrap"><h1>Where Main Street meets the water.</h1></div></div>
+    </div>
+  </div>
+  <div class="below">
+    <div class="wrap">
+      <p>Deer Lake, Nevis, Minnesota. Small lake, big part of town. Neighbors are forming a lake association, and you're invited.</p>
+      <form class="quick" id="quick">
+        <input type="email" required placeholder="Your email" aria-label="Your email" autocomplete="email">
+        <button class="btn em">Keep me posted</button>
+      </form>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="lake" class="street">
+  <div class="wrap split">
+    <h2>Main Street ends at Deer Lake.</h2>
+    <div class="copy">
+      <p>Most visitors know Lake Belle Taine, the big lake at the highway turnoff. Follow Main Street through town, though, and it runs right to Deer Lake.</p>
+      <p>Deer Lake may be modest in size, but it is the heart of Nevis. Its pull on the town is bigger than its acreage.</p>
+    </div>
+    <p class="facts"><b>181 acres</b> of water with a city-owned public access, and the <b>4th-best water quality</b> of 67 monitored lakes in Hubbard County. One of three lakes on a single chain.<small>Lake size and water quality: MPCA data via LakeQuality.org</small></p>
+  </div>
+</section>
+
+<div class="gal" aria-label="Photos of Deer Lake by neighbors">
+  <div class="track" id="track">
+    <figure class="shot w"><div class="ph"><img src="img/pink-reflection.jpg" alt="Pink clouds mirrored on glass-calm water beside a fall tree line" loading="lazy"></div><figcaption>October, not a ripple.</figcaption></figure>
+    <figure class="shot n"><div class="ph"><img src="img/heron.jpg" alt="A heron perched on a boat lift canopy against an orange sunset" loading="lazy" style="object-position:40% 30%"></div><figcaption>The heron keeps his own hours.</figcaption></figure>
+    <figure class="shot w"><div class="ph"><img src="img/sun-pines.jpg" alt="The sun setting behind the far shore, framed by tall pines, with chairs on the lawn" loading="lazy"></div><figcaption>Front-row seats, every evening.</figcaption></figure>
+    <figure class="shot n"><div class="ph"><img src="img/fire.jpg" alt="A bonfire throwing sparks in a stone fire pit at night" loading="lazy"></div><figcaption>Then the fire.</figcaption></figure>
+    <div class="shot send"><div><h3>Got a Deer Lake photo?</h3><p class="small" style="margin:0 0 18px">Old or new. Photos help us tell the lake's story, and its history.</p><a class="btn ln" href="#join">Share yours</a></div></div>
+  </div>
+  <div class="wrap galnav"><button type="button" data-dir="-1" aria-label="Previous photo">&#8592;</button><button type="button" data-dir="1" aria-label="Next photo">&#8594;</button></div>
+</div>
+
+<section id="association" class="assoc">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="kick">Now forming</span><h2>The Deer Lake Association</h2></div>
+      <p>Neighbors on Deer and Shallow Lakes, and anyone who loves Nevis, are coming together to give our lakes one voice. Membership is open to property owners; friends of the lakes are welcome as supporters.</p>
+    </div>
+    <div class="vows">
+      <div class="vow"><h3>Community</h3><p>An annual meeting and summer picnic, lake news in one place, and a real welcome for new neighbors.</p></div>
+      <div class="vow"><h3>Advocacy</h3><p>One voice with the City of Nevis, Hubbard County and the DNR, starting with lake levels.</p></div>
+      <div class="vow"><h3>Lake health</h3><p>Keep Deer Lake among the cleanest in the county through shoreline care and invasive species prevention.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="voice" class="voice">
+  <img src="img/dusk-dock.jpg" alt="Deep blue dusk over the lake, framed by pine silhouettes, with chairs and a dock at the water" loading="lazy" style="object-position:70% 60%">
+  <div class="wrap"><div class="box">
+    <h2>Our water needs a voice.</h2>
+    <p style="margin-top:28px;font-size:21px">Dry years have been hard on lakes across Hubbard County, and Deer Lake has felt it more than most. We want to understand why, put the facts on record, and work toward answers that are good for every lake.</p>
+    <ol class="steps">
+      <li><div><b>Gather the facts</b><span>Water readings, photos, surveys and the lake's history, in one place.</span></div></li>
+      <li><div><b>Bring in the experts</b><span>Ask the DNR and qualified engineers to take a look, with Shallow Lake and Belle Taine owners at the table.</span></div></li>
+      <li><div><b>Move together</b><span>Support a change only if it works for the whole chain.</span></div></li>
+    </ol>
+  </div></div>
+</section>
+
+<section class="chain">
+  <img src="img/pink-reflection.jpg" alt="" loading="lazy">
+  <div class="wrap">
+    <span class="kick">Our promise</span>
+    <h2>We're all on the same chain.</h2>
+    <p>A healthy Deer Lake depends on healthy neighbors, so we'll stand up for Shallow Lake and Belle Taine too: clean water, sound shorelines, and any change only if it works for every lake. Our strength is in our numbers, and we want those neighbors at the table.</p>
+  </div>
+</section>
+
+<section id="join" class="join">
+  <div class="wrap split">
+    <div class="l">
+      <h2>Add your name.</h2>
+      <p>Every name makes our voice louder with the City, the County and the DNR. Get on the list and we'll send the first meeting details as soon as they're set.</p>
+      <div class="det">
+        <div><span>First meeting</span><i>Date and place coming soon</i></div>
+        <div><span>Facebook</span><i>Group link coming soon</i></div>
+        <div><span>Email</span><i><a href="mailto:eivmail56@gmail.com">eivmail56@gmail.com</a></i></div>
+        <div><span>Dues</span><i>Set together at the first meeting</i></div>
+      </div>
+      <div class="help">
+        <button type="button" data-share><div><b>Tell a neighbor</b><span>Copy this page's link to text or post.</span></div><em aria-hidden="true">&#8599;</em></button>
+        <a href="#signup" data-pick="history"><div><b>Share photos or history</b><span>Old pictures and water marks help put the facts on record.</span></div><em aria-hidden="true">&#8595;</em></a>
+        <a href="#signup" data-pick="volunteer"><div><b>Lend a hand</b><span>One small volunteer task a year.</span></div><em aria-hidden="true">&#8595;</em></a>
+      </div>
+    </div>
+    <div class="r">
+      <form id="signup" novalidate>
+        <div class="fields">
+          <h3>Count me in</h3>
+          <p class="sub">Thirty seconds. A few emails a year.</p>
+          <div class="row">
+            <label class="f">Name<input name="name" required autocomplete="name"></label>
+            <label class="f">Email<input name="email" type="email" required autocomplete="email"></label>
+          </div>
+          <div class="row r2">
+            <label class="f">Phone, for text reminders (optional)<input name="phone" type="tel" autocomplete="tel"></label>
+            <label class="f">I am a
+              <select name="who"><option>Deer Lake property owner</option><option>Shallow Lake property owner</option><option>Belle Taine property owner</option><option>Nevis resident</option><option>Friend of the lakes</option></select>
+            </label>
+          </div>
+          <fieldset><legend>I'd like to</legend>
+            <div class="chips">
+              <label><input type="checkbox" name="want" value="updates" checked>Get updates</label>
+              <label><input type="checkbox" name="want" value="meeting">Come to meetings</label>
+              <label><input type="checkbox" name="want" value="member">Become a member</label>
+              <label><input type="checkbox" name="want" value="volunteer">Volunteer</label>
+              <label><input type="checkbox" name="want" value="history">Share photos or history</label>
+            </div>
+          </fieldset>
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn em">Add my name</button>
+          <p class="note" id="signup-note">We'll never share your information.</p>
+        </div>
+        <div class="thanks" aria-live="polite">
+          <svg width="64" height="64" style="color:var(--ember);margin-bottom:12px"><use href="#logo"/></svg>
+          <h3>You're on the list.</h3>
+          <p>Thank you for standing up for Deer Lake. One more favor: bring a neighbor.</p>
+          <button type="button" class="btn ln" data-share>Copy link to share</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="bigmark">Deer Lake</div>
+    <div class="bigmark r" aria-hidden="true">Deer Lake</div>
+    <div class="meta">
+      <p>Deer Lake Association, Nevis, Minnesota. Volunteer-run. <a href="mailto:eivmail56@gmail.com">eivmail56@gmail.com</a></p>
+      <p>Photos by Deer Lake neighbors.</p>
+    </div>
+  </div>
+</footer>
+<div class="toast" role="status"></div>
+
+<script>
+{
+  const toast = document.querySelector('.toast');
+  let tt;
+  const say = t => { toast.textContent = t; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 2800); };
+
+  document.querySelectorAll('[data-share]').forEach(b => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(location.href.split('#')[0]); say('Link copied. Paste it into a text or a post.'); }
+    catch { say('Copy this page\'s address from your browser bar to share it.'); }
+  }));
+
+  const form = document.getElementById('signup');
+  const field = n => form.elements.namedItem(n);
+  // Sign-ups are sent by Web3Forms to the association's email (eivmail56@gmail.com).
+  const FORM_KEY = 'WEB3FORMS_ACCESS_KEY';
+  const btn = form.querySelector('button.em');
+  const formLive = !FORM_KEY.startsWith('WEB3FORMS');
+  if (!formLive) document.getElementById('signup-note').textContent = 'Online sign-up opens soon. Until then, email eivmail56@gmail.com to join.';
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const bad = [field('name'), field('email')].find(i => !i.checkValidity());
+    if (bad) { bad.focus(); say(bad.name === 'email' ? 'That email doesn\'t look right yet.' : 'Add your name so we know who you are.'); return; }
+    if (field('botcheck').checked) { form.classList.add('done'); return; }
+    if (!formLive) { say('Online sign-up opens soon. Please email eivmail56@gmail.com.'); return; }
+    const wants = [...form.querySelectorAll('input[name="want"]:checked')].map(i => i.parentElement.textContent.trim());
+    const data = {
+      access_key: FORM_KEY,
+      subject: 'New Deer Lake sign-up: ' + field('name').value.trim(),
+      from_name: 'Deer Lake Association website',
+      replyto: field('email').value.trim(),
+      Name: field('name').value.trim(),
+      Email: field('email').value.trim(),
+      Phone: field('phone').value.trim() || '(none)',
+      'I am a': field('who').value,
+      "I'd like to": wants.join(', ') || '(none picked)',
+      botcheck: false
+    };
+    btn.disabled = true; btn.textContent = 'Adding your name…';
+    try {
+      const r = await fetch('https://api.web3forms.com/submit', {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body: JSON.stringify(data)});
+      const j = await r.json();
+      if (!r.ok || !j.success) throw new Error(j.message || 'failed');
+      form.classList.add('done');
+    } catch (err) {
+      say('Sorry, that didn\'t go through. Please try again, or email eivmail56@gmail.com.');
+    } finally {
+      btn.disabled = false; btn.textContent = 'Add my name';
+    }
+  });
+  document.getElementById('quick').addEventListener('submit', e => {
+    e.preventDefault();
+    field('email').value = e.target.querySelector('input').value;
+    document.getElementById('join').scrollIntoView({behavior:'smooth'});
+    setTimeout(() => field('name').focus({preventScroll:true}), 700);
+  });
+  document.querySelectorAll('[data-pick]').forEach(a => a.addEventListener('click', () => {
+    const box = form.querySelector('input[value="' + a.dataset.pick + '"]');
+    if (box) box.checked = true;
+  }));
+
+  const track = document.getElementById('track');
+  document.querySelectorAll('.galnav button').forEach(b => b.addEventListener('click', () => {
+    track.scrollBy({left: Number(b.dataset.dir) * track.clientWidth * .6, behavior:'smooth'});
+  }));
+  track.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') track.scrollBy({left: track.clientWidth * .6, behavior:'smooth'});
+    if (e.key === 'ArrowLeft') track.scrollBy({left: -track.clientWidth * .6, behavior:'smooth'});
+  });
+  track.tabIndex = 0;
+
+  // gentle ripple on the reflection, paused when the hero is off screen
+  const turb = document.getElementById('turb');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let live = true, last = 0;
+  const heroObs = new IntersectionObserver(es => { live = es[0].isIntersecting; });
+  heroObs.observe(document.querySelector('.hero'));
+  const tick = t => {
+    if (live && t - last > 40) {
+      last = t;
+      const s = t / 1000;
+      turb.setAttribute('baseFrequency', (0.003 + Math.sin(s * .5) * .0006).toFixed(5) + ' ' + (0.055 + Math.sin(s * .8) * .008).toFixed(5));
+    }
+    requestAnimationFrame(tick);
+  };
+  if (!still) requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
