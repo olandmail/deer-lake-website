@@ -325,11 +325,12 @@ footer p{margin:0}
           </fieldset>
           <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="btn em">Add my name</button>
-          <p class="note" id="signup-note">We'll never share your information.</p>
+          <p class="note" id="signup-note">This opens your own email with your details filled in. Just press Send. We'll never share your information.</p>
         </div>
         <div class="thanks" aria-live="polite">
           <svg width="64" height="64" style="color:var(--ember);margin-bottom:12px"><use href="#logo"/></svg>
-          <h3>You're on the list.</h3>
+          <h3>Almost there.</h3>
+          <p>Press Send in the email that just opened, and you're on the list. If no email opened, write to <a href="mailto:eivmail56@gmail.com?subject=Add%20me%20to%20the%20Deer%20Lake%20list">eivmail56@gmail.com</a> instead.</p>
           <p>Thank you for standing up for Deer Lake. One more favor: bring a neighbor.</p>
           <button type="button" class="btn ln" data-share>Copy link to share</button>
         </div>
@@ -364,37 +365,27 @@ footer p{margin:0}
 
   const form = document.getElementById('signup');
   const field = n => form.elements.namedItem(n);
-  // Sign-ups are emailed by FormSubmit (formsubmit.co) to the association's email.
+  // Sign-ups open the visitor's own email app with their details filled in, addressed to the association.
   const FORM_TO = 'eivmail56@gmail.com';
-  const btn = form.querySelector('button.em');
-  form.addEventListener('submit', async e => {
+  form.addEventListener('submit', e => {
     e.preventDefault();
     const bad = [field('name'), field('email')].find(i => !i.checkValidity());
     if (bad) { bad.focus(); say(bad.name === 'email' ? 'That email doesn\'t look right yet.' : 'Add your name so we know who you are.'); return; }
     if (field('botcheck').checked) { form.classList.add('done'); return; }
     const wants = [...form.querySelectorAll('input[name="want"]:checked')].map(i => i.parentElement.textContent.trim());
-    const data = {
-      _subject: 'New Deer Lake sign-up: ' + field('name').value.trim(),
-      _template: 'table',
-      _captcha: 'false',
-      _replyto: field('email').value.trim(),
-      Name: field('name').value.trim(),
-      Email: field('email').value.trim(),
-      Phone: field('phone').value.trim() || '(none)',
-      'I am a': field('who').value,
-      "I'd like to": wants.join(', ') || '(none picked)'
-    };
-    btn.disabled = true; btn.textContent = 'Adding your name…';
-    try {
-      const r = await fetch('https://formsubmit.co/ajax/' + FORM_TO, {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body: JSON.stringify(data)});
-      const j = await r.json();
-      if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'failed');
-      form.classList.add('done');
-    } catch (err) {
-      say('Sorry, that didn\'t go through. Please try again, or email eivmail56@gmail.com.');
-    } finally {
-      btn.disabled = false; btn.textContent = 'Add my name';
-    }
+    const body = [
+      'Please add me to the Deer Lake Association list.',
+      '',
+      'Name: ' + field('name').value.trim(),
+      'Email: ' + field('email').value.trim(),
+      'Phone: ' + (field('phone').value.trim() || ''),
+      'Lake address: ',
+      'I am a: ' + field('who').value,
+      "I'd like to: " + (wants.join(', ') || ''),
+      ''
+    ].join('\n');
+    location.href = 'mailto:' + FORM_TO + '?subject=' + encodeURIComponent('Add me to the Deer Lake list') + '&body=' + encodeURIComponent(body);
+    form.classList.add('done');
   });
   document.getElementById('quick').addEventListener('submit', e => {
     e.preventDefault();
